@@ -1,0 +1,41 @@
+{% extends "admin_base.html" %}
+{% block title %}Customers · Admin{% endblock %}
+
+{% block admin_content %}
+<h1 class="admin-title">Customer Base</h1>
+
+<div class="admin-panel">
+    <div class="table-toolbar">
+        <input type="text" placeholder="Search user..." data-table-search="#customers-table">
+    </div>
+
+    <div class="table-wrap">
+        <table id="customers-table" class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in customers %}
+                <tr>
+                    <td>#{{ c.id }}</td>
+                    <td>{{ c.username }}</td>
+                    <td>{{ c.full_name }}</td>
+                    <td>{{ c.email }}</td>
+                    <td>{{ c.role|upper }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No customers found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

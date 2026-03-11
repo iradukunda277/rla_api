@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Sign in · SAINT RéMY{% endblock %}</title>
+
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+
+<body class="sr-auth-body">
+    {% block content %}{% endblock %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const saved = localStorage.getItem("sr_theme");
+            if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+
+            const btn = document.getElementById("themeToggle");
+            if (btn) {
+                btn.addEventListener("click", () => {
+                    const next = root.dataset.theme === "dark" ? "light" : "dark";
+                    root.dataset.theme = next;
+                    localStorage.setItem("sr_theme", next);
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

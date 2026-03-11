@@ -1,0 +1,434 @@
+/* =========================================================
+   SAINT RÉMY — Luxury Admin/Seller (Cosmetz-inspired)
+   Updated palette: Midnight Indigo (#212842) + Vanilla Cream (#F0E7D5)
+   ========================================================= */
+
+:root[data-theme="light"] {
+    /* Palette: Midnight Indigo + Vanilla Cream */
+    --admin-rail-bg: #212842; /* Midnight Indigo */
+    --admin-rail-text: rgba(240, 231, 213, .94); /* Vanilla Cream */
+    --admin-rail-muted: rgba(240, 231, 213, .62);
+    --admin-rail-border: rgba(240, 231, 213, .12);
+
+    /* Keep your luxury gold accent */
+    --admin-accent: #c8a36b;
+}
+
+:root[data-theme="dark"] {
+    /* Keep same rail palette for brand consistency */
+    --admin-rail-bg: #212842;
+    --admin-rail-text: rgba(240, 231, 213, .92);
+    --admin-rail-muted: rgba(240, 231, 213, .58);
+    --admin-rail-border: rgba(240, 231, 213, .12);
+
+    --admin-accent: #c8a36b;
+}
+
+.admin-body {
+    background: var(--sr-bg);
+}
+
+/* Layout: sidebar flush left, main fills */
+.admin-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 0;
+}
+
+/* Sidebar (Midnight Indigo rail) */
+.admin-sidebar {
+    background: var(--admin-rail-bg);
+    color: var(--admin-rail-text);
+    border-right: 1px solid var(--admin-rail-border);
+    padding: 22px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.admin-logo {
+    padding: 6px 6px 16px;
+    border-bottom: 1px solid var(--admin-rail-border);
+    margin-bottom: 14px;
+}
+
+.admin-brand {
+    display: block;
+    text-decoration: none;
+    color: var(--admin-rail-text);
+    font-weight: 900;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.admin-tagline {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--admin-rail-muted);
+}
+
+/* Nav */
+.admin-nav {
+    display: grid;
+    gap: 10px;
+    padding-top: 6px;
+}
+
+.admin-nav a {
+    text-decoration: none;
+    color: var(--admin-rail-text);
+    padding: 12px 12px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-size: 12px;
+    opacity: .88;
+}
+
+.admin-nav a:hover {
+    opacity: 1;
+    border-color: rgba(240, 231, 213, .16);
+    background: rgba(240, 231, 213, .08);
+}
+
+.admin-nav a.active {
+    opacity: 1;
+    border-color: rgba(240, 231, 213, .18);
+    background: linear-gradient(
+        180deg,
+        rgba(240, 231, 213, .14),
+        rgba(240, 231, 213, .06)
+    );
+    position: relative;
+}
+
+.admin-nav a.active::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--admin-accent);
+}
+
+.admin-sep {
+    height: 1px;
+    background: var(--admin-rail-border);
+    margin: 10px 6px;
+}
+
+/* Bottom user block */
+.admin-sidefoot {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    border-top: 1px solid var(--admin-rail-border);
+    padding-top: 14px;
+}
+
+.admin-user__label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--admin-rail-muted);
+}
+
+.admin-user__value {
+    display: block;
+    margin-top: 6px;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+/* Main area */
+.admin-main {
+    padding: 30px 46px 40px;
+}
+
+/* Top bar */
+.admin-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--sr-border);
+    margin-bottom: 18px;
+}
+
+.admin-select {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--sr-border);
+    background: var(--sr-surface);
+    color: var(--sr-text);
+    box-shadow: var(--sr-shadow);
+}
+
+.user-pill {
+    border: 1px solid var(--sr-border);
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: .10em;
+    text-transform: uppercase;
+    opacity: .92;
+    background: var(--sr-surface);
+}
+
+/* Serif luxury headings */
+.admin-title {
+    margin: 0 0 16px;
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-size: 54px;
+    letter-spacing: -.02em;
+    line-height: 1.02;
+}
+
+@media (max-width: 1100px) {
+    .admin-title {
+        font-size: 40px;
+    }
+}
+
+/* Panels/cards */
+.admin-panel {
+    background: var(--sr-surface);
+    border: 1px solid var(--sr-border);
+    border-radius: 18px;
+    box-shadow: var(--sr-shadow);
+    padding: 18px;
+    width: min(1200px, 100%);
+}
+
+.admin-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: min(1200px, 100%);
+    margin-bottom: 18px;
+}
+
+.metric-card {
+    background: var(--sr-surface);
+    border: 1px solid var(--sr-border);
+    border-radius: 18px;
+    box-shadow: var(--sr-shadow);
+    padding: 18px;
+}
+
+.metric-card h4 {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sr-muted);
+}
+
+.metric-card p {
+    margin: 10px 0 0;
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: min(1200px, 100%);
+}
+
+/* Table toolbar */
+.table-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.table-toolbar input {
+    width: min(420px, 100%);
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--sr-border);
+    background: transparent;
+    color: var(--sr-text);
+    outline: none;
+}
+
+/* Table */
+.table-wrap {
+    overflow: auto;
+    border-radius: 14px;
+    border: 1px solid var(--sr-border);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 860px;
+    background: var(--sr-surface);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--sr-border);
+    text-align: left;
+    font-size: 14px;
+}
+
+.admin-table th {
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sr-muted);
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(0, 0, 0, .02);
+}
+
+:root[data-theme="dark"] .admin-table tbody tr:hover {
+    background: rgba(255, 255, 255, .04);
+}
+
+.admin-table td:first-child {
+    font-weight: 900;
+    letter-spacing: .02em;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    .admin-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        position: static;
+        height: auto;
+    }
+
+    .admin-sidefoot {
+        position: static;
+        margin-top: 16px;
+    }
+
+    .admin-main {
+        padding: 24px 18px 30px;
+    }
+
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-table {
+        min-width: 720px;
+    }
+}
+
+/* Chart sizing */
+.chart-wrap {
+    height: 300px;
+}
+
+.chart-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Better panel header (more professional) */
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-subtitle {
+    margin: 0 0 12px;
+    font-size: 12px;
+    opacity: .72;
+}
+
+/* ===== Seller Briefing ===== */
+.seller-briefing {
+    margin-top: 16px;
+}
+
+.seller-briefing__tag {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--sr-border);
+    color: var(--sr-muted);
+}
+
+.seller-briefing__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.seller-briefing__card {
+    border: 1px solid var(--sr-border);
+    border-radius: 16px;
+    padding: 14px;
+    background: rgba(255, 255, 255, .55);
+}
+
+:root[data-theme="dark"] .seller-briefing__card {
+    background: rgba(21, 22, 24, .55);
+}
+
+.seller-briefing__title {
+    margin: 0 0 10px;
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--sr-muted);
+}
+
+.seller-briefing__list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.seller-briefing__list li {
+    margin: 8px 0;
+    color: var(--sr-text);
+}
+
+@media (max-width: 980px) {
+    .seller-briefing__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.seller-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

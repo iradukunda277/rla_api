@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Bag · SAINT RéMY{% endblock %}
+
+{% block content %}
+<section class="sr-section">
+    <div class="sr-section__inner sr-section__inner--wide">
+        <p class="sr-kicker">BAG</p>
+        <h1 class="sr-h2">Your Bag</h1>
+
+        <div id="cartView" class="sr-cart"></div>
+
+        <div class="sr-cart__footer">
+            <div class="sr-cart__total">
+                <span class="sr-muted">Total</span>
+                <strong id="cartTotal">$0.00</strong>
+            </div>
+            <button id="checkoutBtn" class="sr-btn sr-btn--primary" type="button">Checkout</button>
+        </div>
+    </div>
+</section>
+{% endblock %}

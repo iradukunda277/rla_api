@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}SAINT RéMY · Maison de Beauté{% endblock %}
+
+{% block content %}
+{#
+==========================================================
+SAINT RéMY — PAGANI-STYLE FULLSCREEN VIDEO HERO
+==========================================================
+FILES (paths are case-sensitive):
+1) Video:
+app/static/video/hero.mp4
+
+2) Poster image (optional but recommended):
+app/static/img/posters/hero.jpg
+
+NOTES:
+- Autoplay works reliably only if: muted + playsinline.
+- Keep hero.mp4 short (10–20s), loop-friendly.
+- If video doesn't autoplay, the poster will show.
+==========================================================
+#}
+
+<!-- FULLSCREEN HERO -->
+<section class="sr-hero-full" id="top">
+
+    <!-- VIDEO BACKGROUND -->
+    <video class="sr-hero-full__video" autoplay muted loop playsinline preload="metadata"
+        poster="{{ url_for('static', filename='img/posters/hero.jpg') }}">
+        <source src="{{ url_for('static', filename='video/hero.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- OVERLAY -->
+    <div class="sr-hero-full__overlay"></div>
+
+    <!-- CENTER CONTENT -->
+    <div class="sr-hero-full__content">
+        <h1 class="sr-hero-full__brand">SAINT RéMY</h1>
+        <p class="sr-hero-full__kicker">Maison de Beauté</p>
+
+        <h2 class="sr-hero-full__headline">
+            ACTE I, SCÈNE I : ESSENTIELS BEAUTÉ.
+        </h2>
+
+        <div class="sr-hero-full__actions">
+            <a class="sr-hero-full__link" href="{{ url_for('pages.login', next='/catalog') }}">Découvrir</a>
+            <a class="sr-hero-full__link sr-hero-full__link--muted"
+                href="{{ url_for('pages.login', next='/catalog') }}">Collection</a>
+        </div>
+    </div>
+
+    <!-- SCROLL DOWN (works even without JS because it is a link) -->
+    <a class="sr-scroll" href="#selection" aria-label="Scroll down">
+        <span class="sr-scroll__mouse"></span>
+        <span class="sr-scroll__text">SCROLL DOWN</span>
+    </a>
+
+</section>
+
+<!-- NEXT SECTION -->
+<section class="sr-section" id="selection">
+    <div class="sr-section__inner">
+        <div class="sr-section__head">
+            <h2 class="sr-h2">Sélection</h2>
+            <a class="sr-link" href="{{ url_for('pages.login', next='/catalog') }}">Voir tout</a>
+        </div>
+
+        <div class="sr-grid">
+            {% if featured_products %}
+            {% for p in featured_products %}
+            <article class="sr-card">
+                <div class="sr-card__media">
+                    <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy"
+                        onerror="this.src='{{ url_for('static', filename='img/product-placeholder.jpg') }}'">
+                </div>
+
+                <div class="sr-card__body">
+                    <div>
+                        <h3 class="sr-card__title">{{ p.name }}</h3>
+                        <p class="sr-card__meta">{{ p.category|capitalize }}</p>
+                    </div>
+                    <div class="sr-card__row">
+                        <span class="sr-price">${{ "{:,.2f}".format(p.price) }}</span>
+                        <a class="sr-btn sr-btn--mini" href="{{ url_for('pages.login', next='/catalog') }}">Shop</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+            {% else %}
+            <p class="sr-muted">No featured products yet. Add products in DB to see them here.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="sr-footer sr-footer--rich">
+    <div class="sr-footer__inner sr-footer__grid">
+        <div>
+            <h4 class="sr-footer__title">Soyez inspiré</h4>
+            <p class="sr-muted">Recevez les nouveautés SAINT RéMY.</p>
+            <form class="sr-footer__form" action="#" method="post">
+                <input class="sr-input" type="email" placeholder="E-mail">
+                <button class="sr-btn sr-btn--primary" type="button">Valider</button>
+            </form>
+        </div>
+
+        <div>
+            <h4 class="sr-footer__title">Service Client</h4>
+            <a class="sr-link sr-link--block" href="#">Contact</a>
+            <a class="sr-link sr-link--block" href="#">Livraison & Retours</a>
+            <a class="sr-link sr-link--block" href="#">FAQ</a>
+        </div>
+
+        <div>
+            <h4 class="sr-footer__title">La Maison</h4>
+            <a class="sr-link sr-link--block" href="#">Notre histoire</a>
+            <a class="sr-link sr-link--block" href="#">Sustainability</a>
+            <a class="sr-link sr-link--block" href="#">Carrières</a>
+        </div>
+
+        <div>
+            <h4 class="sr-footer__title">Mentions</h4>
+            <a class="sr-link sr-link--block" href="#">Mentions légales</a>
+            <a class="sr-link sr-link--block" href="#">Vie privée</a>
+            <a class="sr-link sr-link--block" href="#">Cookies</a>
+        </div>
+    </div>
+
+    <div class="sr-footer__bottom">
+        <div class="sr-footer__inner sr-footer__bottominner">
+            <span class="sr-muted">© SAINT RéMY</span>
+            <span class="sr-muted">France (Français)</span>
+        </div>
+    </div>
+</footer>
+
+{% endblock %}

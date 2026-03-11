@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Sign in · SAINT RéMY{% endblock %}
+
+{% block content %}
+<section class="sr-auth">
+    <div class="sr-auth__inner">
+
+        <!-- LEFT: Form -->
+        <div class="sr-auth__panel">
+            <p class="sr-kicker">MAISON DE BEAUTÉ</p>
+            <h1 class="sr-auth__title">Sign in</h1>
+            <p class="sr-muted">Sign in to access the collection.</p>
+
+            <form class="sr-auth__form" method="post"
+                action="{{ url_for('pages.login', next=request.args.get('next')) }}">
+
+                <label class="sr-label" for="identifier">Username or Email</label>
+                <input class="sr-input" id="identifier" name="identifier" type="text"
+                    placeholder="buyer / seller / admin" required autofocus>
+
+                <label class="sr-label" for="password">Password</label>
+                <input class="sr-input" id="password" name="password" type="password" placeholder="••••••••" required>
+
+                <button class="sr-btn sr-btn--primary sr-auth__submit" type="submit">Sign in</button>
+            </form>
+
+            <div class="sr-auth__hint">
+                <p class="sr-muted"><strong>Demo credentials</strong></p>
+                <p class="sr-muted">buyer / buyer123</p>
+                <p class="sr-muted">seller / seller123</p>
+                <p class="sr-muted">admin / admin123</p>
+            </div>
+        </div>
+
+        <!-- RIGHT: Video (same theme, luxury) -->
+        <div class="sr-auth__media">
+            <video class="sr-auth__video" autoplay muted loop playsinline>
+                <source src="{{ url_for('static', filename='video/login-bg.mp4') }}" type="video/mp4">
+            </video>
+            <div class="sr-auth__overlay"></div>
+
+            <div class="sr-auth__cards">
+                <div class="sr-auth__card sr-auth__card--hero">
+                    <div class="sr-auth__cardTitle">SAINT RÉMY</div>
+                    <div class="sr-auth__cardText">Refined essentials, luxury-first experience.</div>
+                </div>
+                <div class="sr-auth__card">
+                    <div class="sr-auth__cardTitle">Curated Beauty</div>
+                    <div class="sr-auth__cardText">Beauty, skincare, makeup — selected with taste.</div>
+                </div>
+                <div class="sr-auth__card">
+                    <div class="sr-auth__cardTitle">Modern Shop</div>
+                    <div class="sr-auth__cardText">Clean UI, smooth browsing & checkout.</div>
+                </div>
+                <div class="sr-auth__card">
+                    <div class="sr-auth__cardTitle">Support</div>
+                    <div class="sr-auth__cardText">Clear product info and customer care.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section class="sr-about">
+    <div class="sr-about__inner">
+        <div class="sr-card sr-about__card">
+            <p class="sr-kicker">ABOUT SAINT RÉMY</p>
+            <h2 class="sr-about__title">A maison built on restraint, craft, and quiet confidence.</h2>
+            <p class="sr-muted">
+                SAINT RÉMY is a digital boutique concept — curated essentials, modern service, and a luxury-first
+                interface.
+                Every detail is designed to feel calm, premium, and intentional.
+            </p>
+        </div>
+
+        <div class="sr-card sr-about__card">
+            <p class="sr-kicker">MAISON NOTES</p>
+            <ul class="sr-about__list">
+                <li>Luxury is not louder — it’s more precise.</li>
+                <li>Elegance is discipline made visible.</li>
+                <li>Craft first. Trends second.</li>
+                <li>Clean lines. Calm space. Strong identity.</li>
+                <li>The smallest detail is the loudest signature.</li>
+                <li>Simple, refined, unforgettable.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

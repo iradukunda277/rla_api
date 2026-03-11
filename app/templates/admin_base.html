@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% block title %}Admin · SAINT RéMY{% endblock %}</title>
+
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body class="admin-body">
+    <div class="admin-shell">
+
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <a class="admin-brand" href="{{ url_for('pages.dashboard') }}">SAINT RÉMY</a>
+                <div class="admin-tagline">{{ session.get('role','admin')|upper }} CONSOLE</div>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="{{ url_for('pages.dashboard') }}"
+                    class="{% if request.endpoint=='pages.dashboard' %}active{% endif %}">Dashboard</a>
+
+                <a href="{{ url_for('pages.admin_orders') }}"
+                    class="{% if request.endpoint=='pages.admin_orders' %}active{% endif %}">Orders</a>
+
+                <a href="{{ url_for('pages.admin_products') }}"
+                    class="{% if request.endpoint=='pages.admin_products' %}active{% endif %}">Products</a>
+
+                <a href="{{ url_for('pages.admin_customers') }}"
+                    class="{% if request.endpoint=='pages.admin_customers' %}active{% endif %}">Customers</a>
+
+                <div class="admin-sep"></div>
+
+                <a href="{{ url_for('pages.home') }}">Back to Site</a>
+                <a href="{{ url_for('pages.logout') }}">Logout</a>
+            </nav>
+
+            <div class="admin-sidefoot">
+                <div class="admin-user">
+                    <span class="admin-user__label">Signed in</span>
+                    <span class="admin-user__value">{{ session.get('username','admin') }}</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-top">
+                <div class="admin-top__left">
+                    <select class="admin-select">
+                        <option>USD ($)</option>
+                        <option>EUR (€)</option>
+                    </select>
+                </div>
+
+                <div class="admin-top__right">
+                    <button class="sr-iconbtn" type="button" id="themeToggle" aria-label="Toggle theme">
+                        <span class="sr-iconbtn__dot"></span>
+                        <span class="sr-iconbtn__text">Theme</span>
+                    </button>
+
+                    <div class="user-pill">
+                        {{ session.get('role', 'admin')|upper }} · {{ session.get('full_name','Administrator') }}
+                    </div>
+                </div>
+            </header>
+
+            {% block admin_content %}{% endblock %}
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

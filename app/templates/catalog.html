@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Catalog · SAINT RéMY{% endblock %}
+
+{% block content %}
+<section class="sr-collection">
+  <div class="sr-collection__inner sr-section__inner--wide">
+    <p class="sr-kicker">COLLECTION</p>
+    <h1 class="sr-collection__title">Beauty Essentials</h1>
+    <p class="sr-collection__subtitle">Browse products, filter by price, and discover refined picks.</p>
+  </div>
+</section>
+
+<section class="sr-section">
+  <div class="sr-section__inner sr-section__inner--wide sr-layout">
+    <!-- FILTERS -->
+    <aside class="sr-filters">
+      <div class="sr-filters__box">
+        <h3 class="sr-h3">Sort & Filter</h3>
+
+        <label class="sr-label" for="sort-price">Sort by price</label>
+        <select id="sort-price" class="sr-select">
+          <option value="default">Default</option>
+          <option value="low-high">Low → High</option>
+          <option value="high-low">High → Low</option>
+        </select>
+
+        <label class="sr-label">Price range</label>
+        <div class="sr-range">
+          <input id="min-price" class="sr-input" type="number" min="0" placeholder="Min">
+          <input id="max-price" class="sr-input" type="number" min="0" placeholder="Max">
+        </div>
+
+        <label class="sr-label" for="catalog-search">Search product</label>
+        <input id="catalog-search" class="sr-input" type="text" placeholder="Type product name...">
+      </div>
+    </aside>
+
+    <!-- GRID -->
+    <div class="sr-catalog">
+      <div class="sr-catalog__meta">
+        <p class="sr-muted">Page {{ page }} / {{ total_pages }}</p>
+      </div>
+
+      <div id="catalog-grid" class="sr-grid">
+        {% for p in products %}
+        <article class="sr-card" data-name="{{ p.name|lower }}" data-price="{{ p.price }}">
+          <div class="sr-card__media">
+            <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy"
+              onerror="this.src='{{ url_for('static', filename='img/product-placeholder.jpg') }}'">
+          </div>
+
+          <div class="sr-card__body">
+            <div>
+              <h3 class="sr-card__title">{{ p.name }}</h3>
+              <p class="sr-card__meta">{{ p.category|capitalize }}</p>
+            </div>
+
+            <div class="sr-card__row">
+              <span class="sr-price">${{ "{:,.2f}".format(p.price) }}</span>
+
+              <div class="sr-card__actions">
+                <button class="sr-btn sr-btn--mini" type="button" data-cart-add="{{ p.id }}">
+                  Add to bag
+                </button>
+
+                <button class="sr-wishbtn" type="button" data-wishlist-toggle="{{ p.id }}" aria-label="Add to wishlist">
+                  ♡
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% else %}
+        <p class="sr-muted">No products found.</p>
+        {% endfor %}
+      </div>
+
+      <div class="sr-pager">
+        {% if page > 1 %}
+        <a class="sr-btn sr-btn--outline" href="{{ url_for('pages.catalog', page=page-1, limit=limit) }}">Previous</a>
+        {% endif %}
+        {% if page < total_pages %} <a class="sr-btn sr-btn--outline"
+          href="{{ url_for('pages.catalog', page=page+1, limit=limit) }}">Next</a>
+          {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

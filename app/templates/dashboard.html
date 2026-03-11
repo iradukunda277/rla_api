@@ -1,0 +1,145 @@
+{% extends "admin_base.html" %}
+{% block title %}Dashboard · Admin{% endblock %}
+
+{% block admin_content %}
+<h1 class="admin-title">Dashboard Overview</h1>
+
+<div class="admin-cards">
+    <div class="metric-card">
+        <h4>Total Revenue</h4>
+        <p>${{ "{:,.2f}".format(stats.revenue) }}</p>
+    </div>
+    <div class="metric-card">
+        <h4>Active Orders</h4>
+        <p>{{ stats.orders }}</p>
+    </div>
+    <div class="metric-card">
+        <h4>Total Customers</h4>
+        <p>{{ stats.customers }}</p>
+    </div>
+</div>
+
+<div class="admin-grid">
+    <!-- Chart panel -->
+    <section class="admin-panel admin-panel--wide">
+        <div class="panel-head">
+            <h3>Revenue Trend</h3>
+            <div class="panel-actions">
+                <span class="mini-label">Graph</span>
+                <select id="chartType" class="mini-select">
+                    <option value="line" selected>Line</option>
+                    <option value="bar">Bar</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="panel-subtitle">{{ chart_series_name or "Revenue ($)" }} · last 7 days</p>
+
+        <div class="card dash-card">
+            <div class="chart-wrap">
+                <canvas id="stockChart" aria-label="Chart" role="img"></canvas>
+            </div>
+        </div>
+
+        <script id="stockChartData" type="application/json">
+            {{ {
+                "labels": chart_labels|default(["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]),
+                "values": chart_values|default([0,0,0,0,0,0,0]),
+                "label":  chart_series_name|default("Revenue ($)")
+            } | tojson }}
+        </script>
+    </section>
+
+    <!-- Order breakdown -->
+    <section class="admin-panel">
+        <h3>Order Breakdown</h3>
+        {% if stats.breakdown %}
+        <ul class="breakdown-list">
+            {% for b in stats.breakdown %}
+            <li><span>{{ b.status }}</span><strong>{{ b.total }}</strong></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="chart-placeholder">No order status data yet</div>
+        {% endif %}
+    </section>
+</div>
+
+{# Seller Briefing (dynamic) - AFTER the grid #}
+{% if session.get('role') == 'seller' %}
+<section class="admin-panel seller-briefing">
+    <div class="panel-head">
+        <h3>Seller Briefing</h3>
+
+        <form method="get" class="seller-range" action="{{ url_for('pages.dashboard') }}">
+            <span class="mini-label">Top selling</span>
+            <select name="top_range" class="mini-select" onchange="this.form.submit()">
+                <option value="7" {% if top_range==7 %}selected{% endif %}>Last 7 days</option>
+                <option value="30" {% if top_range==30 %}selected{% endif %}>Last 30 days</option>
+            </select>
+        </form>
+    </div>
+
+    <div class="seller-briefing__grid">
+        <div class="seller-briefing__card">
+            <h4 class="seller-briefing__title">Top selling · last {{ top_range }} days</h4>
+
+            {% if seller_insights and seller_insights.top_selling %}
+            <ol class="seller-briefing__list">
+                {% for p in seller_insights.top_selling %}
+                <li>
+                    <strong>{{ p.name }}</strong>
+                    <span class="sr-muted">({{ p.category }})</span>
+                    — {{ p.units_sold }} sold · ${{ "{:,.2f}".format(p.revenue) }}
+                </li>
+                {% endfor %}
+            </ol>
+            {% else %}
+            <p class="sr-muted">
+                No top-selling data yet. Create orders that include <code>items</code> so order_items records sales.
+            </p>
+            {% endif %}
+        </div>
+
+        <div class="seller-briefing__card">
+            <h4 class="seller-briefing__title">Low stock alerts</h4>
+
+            {% if seller_insights and seller_insights.low_stock %}
+            <ul class="seller-briefing__list">
+                {% for p in seller_insights.low_stock %}
+                <li>
+                    <strong>{{ p.name }}</strong>
+                    <span class="sr-muted">({{ p.category }})</span>
+                    — <span class="stock-badge">Stock: {{ p.stock_qty }}</span>
+                    {% if p.reorder_level is not none %}
+                    <span class="sr-muted">· Reorder at {{ p.reorder_level }}</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="sr-muted">
+                No low-stock items right now (or your stock levels are still high).
+            </p>
+            {% endif %}
+        </div>
+
+        <div class="seller-briefing__card">
+            <h4 class="seller-briefing__title">Daily focus</h4>
+            <ul class="seller-briefing__list">
+                <li>Consistency compounds — show up daily.</li>
+                <li>Improve product photos before discounting.</li>
+                <li>Restock winners, retire slow movers early.</li>
+                <li>Ship fast, answer faster.</li>
+                <li>Track returns — they reveal listing problems.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard_chart.js') }}"></script>
+{% endblock %}

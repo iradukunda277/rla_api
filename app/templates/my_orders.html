@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My Orders · SAINT RéMY{% endblock %}
+
+{% block content %}
+<section class="sr-section">
+    <div class="sr-section__inner sr-section__inner--wide">
+        <p class="sr-kicker">ORDERS</p>
+        <h1 class="sr-h2">My Orders</h1>
+
+        {% if orders %}
+        <div class="table-wrap" style="margin-top:16px;">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Date</th>
+                        <th style="text-align:right;">Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in orders %}
+                    <tr>
+                        <td><strong>#{{ o.order_id }}</strong></td>
+                        <td class="sr-muted">{{ o.created_at }}</td>
+                        <td style="text-align:right;">${{ "{:,.2f}".format(o.total_amount) }}</td>
+                        <td>{{ (o.status or "paid")|upper }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="sr-muted" style="margin-top:16px;">No orders yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

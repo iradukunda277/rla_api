@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}SAINT RéMY{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+    <header class="sr-header">
+        <div class="sr-header__inner">
+            <a class="sr-brand" href="{{ url_for('pages.home') }}">SAINT RÉMY</a>
+
+            <nav class="sr-nav" aria-label="Primary">
+                <a class="sr-nav__link" href="{{ url_for('pages.catalog') }}?category=beauty">Beauty</a>
+                <a class="sr-nav__link" href="{{ url_for('pages.catalog') }}?category=skincare">Skincare</a>
+                <a class="sr-nav__link" href="{{ url_for('pages.catalog') }}?category=makeup">Makeup</a>
+            </nav>
+
+            <div class="sr-actions">
+                {% if session.get("user_id") is not none %}
+                {% if (session.get("role") or "buyer")|lower == "buyer" %}
+                <a class="sr-iconbtn" href="{{ url_for('pages.cart') }}" title="Bag">
+                    <span class="sr-iconbtn__text">BAG</span>
+                    <span class="sr-badge" id="bagCount">0</span>
+                </a>
+
+                <a class="sr-iconbtn" href="{{ url_for('pages.wishlist') }}" title="Wishlist">
+                    <span class="sr-iconbtn__text">WISHLIST</span>
+                    <span class="sr-badge" id="wishCount">0</span>
+                </a>
+
+                <a class="sr-btn" href="{{ url_for('pages.my_orders') }}">MY ORDERS</a>
+                {% else %}
+                <a class="sr-btn" href="{{ url_for('pages.dashboard') }}">SELLER CONSOLE</a>
+                {% endif %}
+
+                <button class="sr-btn" id="themeToggle" type="button">THEME</button>
+                <a class="sr-btn sr-btn--primary" href="{{ url_for('pages.logout') }}">LOGOUT</a>
+                {% else %}
+                <button class="sr-btn" id="themeToggle" type="button">THEME</button>
+                <a class="sr-btn sr-btn--primary" href="{{ url_for('pages.login') }}">SIGN IN</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="sr-header__rule"></div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="sr-footer">
+        <div class="sr-footer__inner">
+            <div class="sr-footer__bottom">
+                <div class="sr-footer__bottominner">
+                    <span class="sr-muted">© {{ 2026 }} SAINT RÉMY</span>
+                    <span class="sr-muted">Maison de Beauté</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <!-- ✅ needed for Add-to-Bag + Wishlist + Cart + Checkout -->
+    <script src="{{ url_for('static', filename='js/shop.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

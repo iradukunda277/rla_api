@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Environment
+.env
+.env.*
+
+# Logs / evidence / archives
+logs/
+*.log
+*.zip
+screenshot_evidence/
+submission_evidence/
+
+# Local DB scripts
+db_init.sql
+db_reset.sql
+
+# OS / editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
